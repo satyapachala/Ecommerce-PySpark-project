@@ -1,0 +1,22 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# PySpark
+spark-warehouse/
+metastore_db/
+
+# Generated output
+output/
+
+# Environment files
+.env
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

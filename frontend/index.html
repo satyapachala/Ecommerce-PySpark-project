@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>E-Commerce Analytics Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+<div class="sidebar">
+
+    <div class="brand">
+
+        <h2>🛒 E-Commerce</h2>
+
+        <p>ANALYTICS</p>
+
+    </div>
+
+
+    <nav>
+
+        <a href="#dashboard"
+           class="active">
+
+            📊 Dashboard
+
+        </a>
+
+
+        <a href="#sales">
+
+            📈 Sales
+
+        </a>
+
+
+        <a href="#products">
+
+            📦 Products
+
+        </a>
+
+
+        <a href="#customers">
+
+            👥 Customers
+
+        </a>
+
+
+        <a href="#locations">
+
+            🌍 Locations
+
+        </a>
+
+    </nav>
+
+</div>
+
+<div class="main">
+<header id="dashboard">
+
+
+    <div>
+
+        <h1>
+            E-Commerce Analytics
+        </h1>
+
+
+        <p>
+            PySpark Data Engineering Dashboard
+        </p>
+
+    </div>
+
+
+    <div class="header-actions">
+
+
+        <button
+            id="refreshDashboard"
+            class="refresh-btn">
+
+            🔄 Refresh
+
+        </button>
+
+
+        <div
+            id="backendStatus"
+            class="status connected">
+
+            ● Backend Connected
+
+        </div>
+
+
+    </div>
+
+
+</header>
+
+<section class="cards">
+
+
+    <!-- Total Revenue -->
+
+    <div class="card">
+
+        <div class="card-icon">
+            💰
+        </div>
+
+        <div>
+
+            <h3>
+                Total Revenue
+            </h3>
+
+            <h2 id="totalRevenue">
+                Loading...
+            </h2>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Total Orders -->
+
+    <div class="card">
+
+        <div class="card-icon">
+            🛍️
+        </div>
+
+        <div>
+
+            <h3>
+                Total Orders
+            </h3>
+
+            <h2 id="totalOrders">
+                Loading...
+            </h2>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Products -->
+
+    <div class="card">
+
+        <div class="card-icon">
+            📦
+        </div>
+
+        <div>
+
+            <h3>
+                Products
+            </h3>
+
+            <h2 id="totalProducts">
+                Loading...
+            </h2>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Customers -->
+
+    <div class="card">
+
+        <div class="card-icon">
+            👥
+        </div>
+
+        <div>
+
+            <h3>
+                Customers
+            </h3>
+
+            <h2 id="totalCustomers">
+                Loading...
+            </h2>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+<section id="sales">
+
+
+    <div class="section-heading">
+
+        <h2>
+            Sales Analytics
+        </h2>
+
+        <p>
+            Revenue performance generated from PySpark ETL
+        </p>
+
+    </div>
+
+
+
+    <!-- Charts -->
+
+    <div class="charts">
+
+
+        <!-- Category Chart -->
+
+        <div class="chart-card">
+
+            <h2>
+                Sales by Category
+            </h2>
+
+            <div class="chart-container">
+
+                <canvas id="categoryChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Monthly Chart -->
+
+        <div class="chart-card">
+
+            <h2>
+                Monthly Revenue
+            </h2>
+
+            <div class="chart-container">
+
+                <canvas id="monthlyChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+<section id="products">
+
+
+    <div class="section-heading">
+
+        <h2>
+            Product Analytics
+        </h2>
+
+        <p>
+            Product-level revenue performance
+        </p>
+
+    </div>
+
+
+
+    <div class="charts">
+
+
+        <!-- Product Chart -->
+
+        <div class="chart-card">
+
+            <h2>
+                Product Revenue
+            </h2>
+
+            <div class="chart-container">
+
+                <canvas id="productChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <!-- Category Table -->
+
+        <div class="table-card">
+
+            <h2>
+                Category Sales
+            </h2>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Revenue
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="categoryTable">
+
+                        <tr>
+
+                            <td colspan="2">
+                                Loading...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+<section id="customers">
+
+
+    <div class="section-heading">
+
+        <h2>
+            Customer Analytics
+        </h2>
+
+        <p>
+            Top customers based on revenue
+        </p>
+
+    </div>
+
+
+
+    <div class="tables">
+
+
+        <div class="table-card">
+
+            <h2>
+                Top Customers
+            </h2>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Customer
+                            </th>
+
+                            <th>
+                                Revenue
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="customerTable">
+
+                        <tr>
+
+                            <td colspan="2">
+                                Loading...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+<section id="locations">
+
+
+    <div class="section-heading">
+
+        <h2>
+            Location Analytics
+        </h2>
+
+        <p>
+            Revenue distribution across locations
+        </p>
+
+    </div>
+
+
+
+    <!-- State Chart -->
+
+    <div class="charts">
+
+
+        <div class="chart-card">
+
+            <h2>
+                Sales by State
+            </h2>
+
+
+            <div class="chart-container">
+
+                <canvas id="stateChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- City Chart -->
+
+        <div class="chart-card">
+
+            <h2>
+                Sales by City
+            </h2>
+
+
+            <div class="chart-container">
+
+                <canvas id="cityChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- Location Tables -->
+
+    <div class="tables">
+
+
+        <!-- City Table -->
+
+        <div class="table-card">
+
+            <h2>
+                City Sales
+            </h2>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                City
+                            </th>
+
+                            <th>
+                                Revenue
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="cityTable">
+
+                        <tr>
+
+                            <td colspan="2">
+                                Loading...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- State Table -->
+
+        <div class="table-card">
+
+            <h2>
+                State Sales
+            </h2>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                State
+                            </th>
+
+                            <th>
+                                Revenue
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="stateTable">
+
+                        <tr>
+
+                            <td colspan="2">
+                                Loading...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+<footer>
+
+    <p>
+        E-Commerce Analytics Dashboard
+    </p>
+
+    <p>
+        Built with
+        <strong>PySpark</strong>,
+        <strong>Flask</strong> &
+        <strong>Chart.js</strong>
+    </p>
+
+</footer>
+
+
+</div>
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
