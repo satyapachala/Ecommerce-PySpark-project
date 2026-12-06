@@ -8,7 +8,7 @@ spark = (
     .getOrCreate()
 )
 
-print("Spark session started")
+print("Spark session initiated")
 
 customers_df = (
     spark.read
